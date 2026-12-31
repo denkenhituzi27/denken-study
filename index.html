@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#10243a">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="電験Study">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>電験Study｜電験三種 合格管理</title>
+<style>
+:root{--navy:#10243a;--blue:#2463eb;--mint:#14a887;--bg:#f3f6fa;--card:#fff;--text:#182536;--muted:#68778a;--line:#e5eaf0;--orange:#e68a25;--red:#d94c4c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN","Noto Sans JP",sans-serif;padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+header{background:linear-gradient(135deg,#10243a,#1d4565);color:white;padding:calc(18px + env(safe-area-inset-top)) 18px 22px;border-radius:0 0 24px 24px}
+.topline{display:flex;justify-content:space-between;align-items:center}.brand{font-size:19px;font-weight:800;letter-spacing:.3px}.pill{font-size:11px;background:#ffffff20;border:1px solid #ffffff35;border-radius:20px;padding:5px 9px}
+h1{font-size:23px;margin:18px 0 4px}.sub{font-size:12px;color:#c7d6e5}.countdowns{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:17px}.count{background:#ffffff13;border:1px solid #ffffff25;padding:11px;border-radius:14px}.count small{display:block;color:#c7d6e5;font-size:11px}.count strong{font-size:23px;display:block;margin-top:3px}
+main{padding:16px;max-width:760px;margin:auto}.page{display:none}.page.active{display:block}.section-title{font-weight:800;font-size:17px;margin:17px 0 10px}.muted{color:var(--muted);font-size:12px}.card{background:var(--card);border:1px solid var(--line);border-radius:17px;padding:15px;margin-bottom:12px;box-shadow:0 3px 12px #18324b08}.row{display:flex;align-items:center;justify-content:space-between;gap:10px}.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.metric{background:#f8fafc;border-radius:13px;padding:12px}.metric b{font-size:22px;display:block}.metric span{font-size:11px;color:var(--muted)}.bar{height:8px;background:#e9eef4;border-radius:10px;overflow:hidden;margin-top:8px}.bar i{display:block;height:100%;background:var(--mint);border-radius:10px}.subject{margin:12px 0}.subject .row{font-size:13px}.task{display:flex;gap:10px;align-items:flex-start;padding:11px 0;border-bottom:1px solid var(--line)}.task:last-child{border:0}.task input{width:19px;height:19px;accent-color:var(--mint);margin-top:1px}.task.done .taskname{text-decoration:line-through;color:#8995a3}.taskname{font-size:14px;font-weight:650}.tag{font-size:10px;color:#49627d;background:#eef3f8;padding:4px 7px;border-radius:7px;white-space:nowrap}
+button,.btn{border:0;border-radius:11px;background:var(--blue);color:white;padding:11px 14px;font-weight:700;font-size:13px;cursor:pointer}.btn-secondary{background:#edf2f7;color:#30445a}.btn-danger{background:#fff0ef;color:var(--red)}button:active{transform:scale(.98)}input,select,textarea{font:inherit;border:1px solid #dbe3ec;border-radius:10px;padding:10px;background:white;color:var(--text);width:100%;min-width:0}label{display:block;font-size:12px;color:var(--muted);margin:10px 0 5px}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.nav{position:fixed;bottom:0;left:0;right:0;background:#ffffffed;backdrop-filter:blur(15px);border-top:1px solid var(--line);display:flex;justify-content:space-around;padding:8px 4px calc(8px + env(safe-area-inset-bottom));z-index:5}.nav button{background:transparent;color:#718096;padding:6px 5px;flex:1;font-size:10px}.nav button.active{color:var(--blue)}.nav .ico{display:block;font-size:19px;margin-bottom:2px}
+.calendar-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}.calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.dayname,.day{font-size:11px;text-align:center;padding:8px 0}.day{border-radius:9px;background:#f7f9fb;min-height:42px;border:1px solid transparent}.day.selected{border-color:var(--blue);background:#edf3ff}.day.today{font-weight:900;color:var(--blue)}.day.has:after{content:"•";display:block;color:var(--mint);font-size:15px;line-height:8px}.day.empty{background:transparent}
+.chart{width:100%;height:170px}.legend{display:flex;gap:14px;font-size:11px;color:var(--muted)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--blue);margin-right:4px}
+.small{font-size:11px;color:var(--muted)}.notice{background:#fff8e9;border:1px solid #f4dfb5;padding:11px;border-radius:12px;font-size:12px;color:#77521d;line-height:1.6}.empty{padding:20px;text-align:center;color:var(--muted);font-size:13px}
+.modalback{position:fixed;inset:0;background:#0006;display:none;align-items:flex-end;z-index:10}.modalback.show{display:flex}.modal{background:white;border-radius:22px 22px 0 0;padding:20px;width:100%;max-height:85vh;overflow:auto}
+@media(min-width:700px){main{padding:22px}.nav{max-width:760px;left:50%;transform:translateX(-50%);border:1px solid var(--line);border-radius:18px 18px 0 0}}
+</style>
+</head>
+<body>
+<header>
+ <div class="topline"><div class="brand">⚡ 電験Study</div><div class="pill">2027 START PLAN</div></div>
+ <h1>合格まで、今日の一歩。</h1><div class="sub">第三種電気主任技術者｜数学から始める独学プラン</div>
+ <div class="countdowns">
+  <div class="count"><small>上期受験まで（仮設定）</small><strong id="upperCount">--日</strong></div>
+  <div class="count"><small>下期受験まで（仮設定）</small><strong id="lowerCount">--日</strong></div>
+ </div>
+</header>
+<main>
+<section id="dashboard" class="page active">
+ <div class="section-title">今日のサマリー</div>
+ <div class="grid2">
+  <div class="card metric"><span>累計学習時間</span><b id="totalHours">0.0h</b><span>目標 1,200時間（目安）</span></div>
+  <div class="card metric"><span>今日の学習</span><b id="todayHours">0分</b><span id="todayGoal">目標 180分</span></div>
+ </div>
+ <div class="card"><div class="row"><b>年間学習進捗</b><b id="overallPct">0%</b></div><div class="bar"><i id="overallBar" style="width:0%"></i></div><p class="muted">学習時間とタスク完了状況を確認しながら進めよう。</p></div>
+ <div class="section-title">今日のタスク</div>
+ <div class="card"><div class="row"><div><b id="todayDate"></b><div class="muted" id="todayPhase"></div></div><button class="btn-secondary" onclick="showPage('calendar')">カレンダー</button></div><div id="todayTasks"></div><div class="row" style="margin-top:10px"><span class="muted" id="taskProgress">0/0 完了</span><button onclick="showPage('record')">学習を記録</button></div></div>
+ <div class="section-title">科目別進捗</div><div class="card" id="subjectBars"></div>
+ <div class="notice">予定日は学習開始日（2027/1/1）からの計画です。上期・下期の試験日は仮設定です。正式日程が発表されたら「設定」から変更してください。</div>
+</section>
+<section id="calendar" class="page">
+ <div class="section-title">学習カレンダー</div>
+ <div class="card">
+  <div class="calendar-head"><button class="btn-secondary" onclick="changeMonth(-1)">‹</button><b id="monthLabel"></b><button class="btn-secondary" onclick="changeMonth(1)">›</button></div>
+  <div class="calendar" id="calendarGrid"></div>
+ </div>
+ <div class="card"><b id="selectedDateLabel"></b><div id="selectedTasks"></div></div>
+ <div class="card"><b>今週の学習テーマ</b><p class="muted" id="weekTheme"></p></div>
+</section>
+<section id="record" class="page">
+ <div class="section-title">学習時間を記録</div>
+ <div class="card">
+  <div class="formgrid"><div><label>日付</label><input type="date" id="recordDate"></div><div><label>学習時間（分）</label><input type="number" id="recordMinutes" min="1" placeholder="例：60"></div></div>
+  <label>科目</label><select id="recordSubject"><option>数学</option><option>理論</option><option>電力</option><option>機械</option><option>法規</option></select>
+  <label>学習内容・メモ</label><textarea id="recordMemo" rows="3" placeholder="例：交流回路のインピーダンスを復習"></textarea>
+  <button style="width:100%;margin-top:12px" onclick="addStudy()">学習記録を保存</button>
+ </div>
+ <div class="section-title">記録履歴</div><div class="card" id="studyHistory"></div>
+</section>
+<section id="subjects" class="page">
+ <div class="section-title">科目別の進捗・成績</div>
+ <div class="card"><div class="muted">正答率は登録した演習結果から自動計算します。</div><div id="subjectDetails"></div></div>
+ <div class="section-title">過去問・模試の成績を登録</div>
+ <div class="card">
+  <label>科目</label><select id="scoreSubject"><option>理論</option><option>電力</option><option>機械</option><option>法規</option></select>
+  <div class="formgrid"><div><label>正解数</label><input type="number" id="correct" min="0" placeholder="例：14"></div><div><label>問題数</label><input type="number" id="totalQuestions" min="1" placeholder="例：20"></div></div>
+  <label>分野・年度・メモ</label><input id="scoreMemo" placeholder="例：令和6年度 理論・交流回路">
+  <button style="width:100%;margin-top:12px" onclick="addScore()">成績を保存</button>
+ </div>
+ <div class="section-title">学習時間の推移</div><div class="card"><svg id="studyChart" class="chart" viewBox="0 0 340 170" role="img" aria-label="日別学習時間グラフ"></svg><div class="legend"><span><i class="dot"></i>日別学習時間（直近7日）</span></div></div>
+</section>
+<section id="weak" class="page">
+ <div class="section-title">苦手分野・間違えた問題</div>
+ <div class="card">
+  <label>科目</label><select id="weakSubject"><option>数学</option><option>理論</option><option>電力</option><option>機械</option><option>法規</option></select>
+  <label>分野・問題番号</label><input id="weakTopic" placeholder="例：理論／三相交流／問12">
+  <label>間違えた原因・次に確認すること</label><textarea id="weakMemo" rows="3" placeholder="例：線間電圧と相電圧を混同した"></textarea>
+  <button style="width:100%;margin-top:12px" onclick="addWeak()">苦手リストに追加</button>
+ </div>
+ <div id="weakList"></div>
+</section>
+<section id="settings" class="page">
+ <div class="section-title">設定・計画の調整</div>
+ <div class="card">
+  <b>試験日（仮設定・変更可能）</b>
+  <label>上期の目標日</label><input type="date" id="upperDate">
+  <label>下期の目標日</label><input type="date" id="lowerDate">
+  <label>1日の学習目標（分）</label><input type="number" id="dailyGoal" min="15" step="15">
+  <button style="width:100%;margin-top:12px" onclick="saveSettings()">設定を保存</button>
+ </div>
+ <div class="card">
+  <b>遅れを取り戻す</b><p class="muted">未完了タスクを後ろにずらすのではなく、残り期間に再配分するための調整です。完了済み記録は保持します。</p>
+  <label>計画を何日分調整する？</label><select id="delayDays"><option value="1">1日分遅れ</option><option value="2">2日分遅れ</option><option value="3">3日分遅れ</option><option value="7">1週間分遅れ</option><option value="14">2週間分遅れ</option></select>
+  <button style="width:100%;margin-top:10px" onclick="adjustPlan()">未完了計画を再調整</button><p class="muted" id="adjustInfo"></p>
+ </div>
+ <div class="card">
+  <b>データのバックアップ</b><p class="muted">記録はこのiPhoneのブラウザ内に保存されます。機種変更・ブラウザデータ消去に備えて定期的に書き出してください。</p>
+  <div class="row"><button onclick="exportData()">データを書き出す</button><button class="btn-secondary" onclick="document.getElementById('importFile').click()">復元する</button></div><input type="file" id="importFile" accept="application/json" style="display:none" onchange="importData(event)">
+ </div>
+ <div class="card"><b>このアプリについて</b><p class="muted">電験三種の学習計画を管理する個人用ツールです。公式試験日程・合格基準・出題範囲は電気技術者試験センターで確認してください。試験問題・解説本文は収録していません。</p><button class="btn-danger" onclick="resetData()">全データを初期化</button></div>
+</section>
+</main>
+<nav class="nav">
+ <button class="active" data-page="dashboard" onclick="showPage('dashboard')"><span class="ico">⌂</span>ホーム</button>
+ <button data-page="calendar" onclick="showPage('calendar')"><span class="ico">▦</span>カレンダー</button>
+ <button data-page="record" onclick="showPage('record')"><span class="ico">＋</span>記録</button>
+ <button data-page="subjects" onclick="showPage('subjects')"><span class="ico">▤</span>成績</button>
+ <button data-page="weak" onclick="showPage('weak')"><span class="ico">☆</span>苦手</button>
+ <button data-page="settings" onclick="showPage('settings')"><span class="ico">⚙</span>設定</button>
+</nav>
+<script>
+const START='2027-01-01';
+const subjects=['数学','理論','電力','機械','法規'];
+const plan=[
+['数学','分数・小数・正負の数'],['数学','文字式・移項・一次方程式'],['数学','比例・反比例・連立方程式'],['数学','平方根・指数・対数'],['数学','三角関数・ベクトル'],['数学','複素数・微分積分の基礎'],
+['理論','電気の基礎・電荷・電流・電圧'],['理論','オームの法則・抵抗・合成抵抗'],['理論','キルヒホッフの法則・直流回路'],['理論','電力・電力量・ジュール熱'],['理論','コンデンサ・静電容量'],['理論','電界・電位・静電気'],['理論','磁界・磁束・電磁誘導'],['理論','インダクタンス・電磁力'],['理論','正弦波・交流回路'],['理論','インピーダンス・位相・力率'],['理論','三相交流・共振回路'],['理論','電子理論・電気計測・総復習'],
+['電力','水力発電・火力発電'],['電力','原子力発電・再生可能エネルギー'],['電力','変電設備・変圧器'],['電力','送電線路・送電方式'],['電力','配電設備・電力損失・電気材料'],['電力','電力の過去問・総復習'],
+['理論・電力','理論の過去問を集中的に解く'],['理論・電力','電力の過去問を集中的に解く'],['理論・電力','理論・電力の弱点補強'],['理論・電力','CBT模擬演習・最終確認'],['理論・電力','上期受験・振り返り'],
+['機械','機械総論・変圧器の原理'],['機械','変圧器の等価回路・損失・効率'],['機械','直流機の原理・特性'],['機械','誘導電動機の原理・特性'],['機械','同期機・同期発電機'],['機械','電動機の応用・照明'],['機械','パワーエレクトロニクス'],['機械','自動制御'],['機械','電熱・電気化学・その他'],['機械','機械の過去問演習①'],['機械','機械の過去問演習②・弱点補強'],
+['法規','電気事業法・電気事業法施行規則'],['法規','電気設備技術基準'],['法規','電技解釈・電線路・接地'],['法規','電気工作物の保安・施設管理'],['法規','需要率・負荷率・不等率等の計算'],['法規','法規の過去問・総復習'],
+['機械・法規','機械の過去問総復習'],['機械・法規','法規の過去問総復習'],['機械・法規','機械・法規の苦手分野補強'],['機械・法規','CBT模擬試験・時間配分'],['機械・法規','機械・法規の最終確認'],['機械・法規','下期受験・振り返り'],
+['機械・法規','下期の弱点補強・予備週'],['機械・法規','未完了単元の補完・予備週'],['機械・法規','CBT直前確認・予備週'],['機械・法規','受験予備・最終調整']
+];
+const defaultState={studies:[],scores:[],weak:[],done:{},settings:{upper:'2027-08-13',lower:'2028-03-24',goal:180,offset:0},created:Date.now()};
+let state=load();
+function load(){try{return JSON.parse(localStorage.getItem('denkenStudyData'))||structuredClone(defaultState)}catch(e){return structuredClone(defaultState)}}
+function save(){localStorage.setItem('denkenStudyData',JSON.stringify(state));render()}
+function dateObj(s){return new Date(s+'T12:00:00')}
+function iso(d){return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function addDays(s,n){let d=dateObj(s);d.setDate(d.getDate()+n);return iso(d)}
+function today(){return iso(new Date())}
+function weekIndex(d){let days=Math.floor((dateObj(d)-dateObj(START))/86400000);return Math.max(0,Math.min(plan.length-1,Math.floor(days/7)-state.settings.offset))}
+function planForDate(d){let idx=weekIndex(d);return {idx,subject:plan[idx][0],topic:plan[idx][1]}}
+function dailyTasks(d){let p=planForDate(d);let subject=p.subject;let base=[
+{id:'learn',name:`${p.topic}｜テキスト・講義で理解`,tag:'理解'},
+{id:'solve',name:`${p.topic}｜例題・基本問題を解く`,tag:'演習'},
+{id:'review',name:'前日までの復習・間違い直し',tag:'復習'}
+];if(p.idx===0)base[2].name='計算の基礎を10問解く';return base}
+function doneKey(d,id){return d+'_'+id}
+function dayMinutes(d){return state.studies.filter(x=>x.date===d).reduce((a,x)=>a+Number(x.minutes),0)}
+function totalMinutes(){return state.studies.reduce((a,x)=>a+Number(x.minutes),0)}
+function daysBetween(a,b){return Math.ceil((dateObj(b)-dateObj(a))/86400000)}
+function render(){
+ const t=today(),p=planForDate(t),tasks=dailyTasks(t),done=tasks.filter(x=>state.done[doneKey(t,x.id)]).length;
+ document.getElementById('todayDate').textContent=t;document.getElementById('todayPhase').textContent=`第${p.idx+1}週｜${p.subject}：${p.topic}`;
+ document.getElementById('todayTasks').innerHTML=tasks.map(x=>`<div class="task ${state.done[doneKey(t,x.id)]?'done':''}"><input type="checkbox" ${state.done[doneKey(t,x.id)]?'checked':''} onchange="toggleTask('${t}','${x.id}',this.checked)"><div style="flex:1"><div class="taskname">${x.name}</div></div><span class="tag">${x.tag}</span></div>`).join('');
+ document.getElementById('taskProgress').textContent=`${done}/${tasks.length} 完了`;
+ document.getElementById('totalHours').textContent=(totalMinutes()/60).toFixed(1)+'h';
+ document.getElementById('todayHours').textContent=dayMinutes(t)+'分';document.getElementById('todayGoal').textContent=`目標 ${state.settings.goal}分`;
+ let pct=Math.min(100,Math.round(totalMinutes()/(1200*60)*100));document.getElementById('overallPct').textContent=pct+'%';document.getElementById('overallBar').style.width=pct+'%';
+ document.getElementById('upperCount').textContent=Math.max(0,daysBetween(t,state.settings.upper))+'日';document.getElementById('lowerCount').textContent=Math.max(0,daysBetween(t,state.settings.lower))+'日';
+ document.getElementById('subjectBars').innerHTML=subjects.map(s=>{let mins=state.studies.filter(x=>x.subject===s).reduce((a,x)=>a+Number(x.minutes),0);let n=state.scores.filter(x=>x.subject===s).reduce((a,x)=>a+x.correct,0),q=state.scores.filter(x=>x.subject===s).reduce((a,x)=>a+x.total,0);let v=q?Math.round(n/q*100):0;return `<div class="subject"><div class="row"><b>${s}</b><span class="muted">${Math.round(mins/60*10)/10}h｜正答率 ${q?v+'%':'未登録'}</span></div><div class="bar"><i style="width:${Math.min(100,mins/1200*100)}%"></i></div></div>`}).join('');
+ renderHistory();renderSubjects();renderWeak();renderCalendar();
+}
+function toggleTask(d,id,v){state.done[doneKey(d,id)]=v;save()}
+function showPage(id){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===id));document.querySelectorAll('.nav button').forEach(x=>x.classList.toggle('active',x.dataset.page===id));if(id==='calendar')renderCalendar();if(id==='subjects')renderSubjects();if(id==='weak')renderWeak();if(id==='record')renderHistory();window.scrollTo(0,0)}
+function addStudy(){let d=document.getElementById('recordDate').value||today(),m=Number(document.getElementById('recordMinutes').value);if(!m||m<1){alert('学習時間を分で入力してください');return}state.studies.unshift({id:Date.now(),date:d,minutes:m,subject:document.getElementById('recordSubject').value,memo:document.getElementById('recordMemo').value});document.getElementById('recordMinutes').value='';document.getElementById('recordMemo').value='';save();alert('学習記録を保存しました')}
+function renderHistory(){let el=document.getElementById('studyHistory');if(!el)return;el.innerHTML=state.studies.length?state.studies.slice(0,30).map(x=>`<div class="task"><div style="flex:1"><b>${x.date}｜${x.subject}</b><div class="muted">${x.memo||'メモなし'}</div></div><b>${x.minutes}分</b><button class="btn-danger" onclick="deleteStudy(${x.id})">削除</button></div>`).join(''):'<div class="empty">まだ学習記録がありません。</div>';drawChart()}
+function deleteStudy(id){state.studies=state.studies.filter(x=>x.id!==id);save()}
+function addScore(){let c=Number(document.getElementById('correct').value),n=Number(document.getElementById('totalQuestions').value);if(!n||c<0||c>n){alert('正解数・問題数を確認してください');return}state.scores.unshift({id:Date.now(),date:today(),subject:document.getElementById('scoreSubject').value,correct:c,total:n,memo:document.getElementById('scoreMemo').value});document.getElementById('correct').value='';document.getElementById('totalQuestions').value='';document.getElementById('scoreMemo').value='';save();alert('成績を保存しました')}
+function renderSubjects(){let el=document.getElementById('subjectDetails');if(!el)return;el.innerHTML=subjects.map(s=>{let arr=state.scores.filter(x=>x.subject===s),c=arr.reduce((a,x)=>a+x.correct,0),n=arr.reduce((a,x)=>a+x.total,0),pct=n?Math.round(c/n*100):0;return `<div class="subject"><div class="row"><b>${s}</b><b>${n?pct+'%':'未記録'}</b></div><div class="bar"><i style="width:${pct}%"></i></div><div class="muted">${arr.length}件の記録｜${c}/${n}問正解</div>${arr.slice(0,3).map(x=>`<div class="small">${x.date} ${x.memo||''}：${x.correct}/${x.total}</div>`).join('')}</div>`}).join('');drawChart()}
+function drawChart(){let svg=document.getElementById('studyChart');if(!svg)return;let vals=Array.from({length:7},(_,i)=>{let d=addDays(today(),i-6);return {d,v:dayMinutes(d)/60}}),max=Math.max(1,...vals.map(x=>x.v));let points=vals.map((x,i)=>`${28+i*47},${140-x.v/max*105}`).join(' ');svg.innerHTML=`<line x1="22" y1="140" x2="330" y2="140" stroke="#dce4ed"/><line x1="22" y1="35" x2="22" y2="140" stroke="#dce4ed"/><polyline points="${points}" fill="none" stroke="#2463eb" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>${vals.map((x,i)=>`<circle cx="${28+i*47}" cy="${140-x.v/max*105}" r="4" fill="#14a887"/><text x="${28+i*47}" y="158" font-size="9" text-anchor="middle" fill="#68778a">${x.d.slice(5)}</text>`).join('')}<text x="25" y="22" font-size="10" fill="#68778a">時間(h)</text>`}
+function addWeak(){let topic=document.getElementById('weakTopic').value.trim();if(!topic){alert('分野・問題番号を入力してください');return}state.weak.unshift({id:Date.now(),date:today(),subject:document.getElementById('weakSubject').value,topic,memo:document.getElementById('weakMemo').value,solved:false});document.getElementById('weakTopic').value='';document.getElementById('weakMemo').value='';save()}
+function renderWeak(){let el=document.getElementById('weakList');if(!el)return;el.innerHTML=state.weak.length?state.weak.map(x=>`<div class="card"><div class="row"><b>${x.subject}｜${x.topic}</b><button class="btn-secondary" onclick="toggleWeak(${x.id})">${x.solved?'再確認':'解決済み'}</button></div><p class="muted">${x.memo||'原因メモなし'}</p><div class="row"><span class="small">${x.date}</span><button class="btn-danger" onclick="deleteWeak(${x.id})">削除</button></div></div>`).join(''):'<div class="empty">苦手分野はまだ登録されていません。</div>'}
+function toggleWeak(id){let x=state.weak.find(x=>x.id===id);x.solved=!x.solved;save()}function deleteWeak(id){state.weak=state.weak.filter(x=>x.id!==id);save()}
+let calMonth=new Date(2027,0,1),selected=today();
+function changeMonth(n){calMonth.setMonth(calMonth.getMonth()+n);renderCalendar()}
+function renderCalendar(){let grid=document.getElementById('calendarGrid');if(!grid)return;let y=calMonth.getFullYear(),m=calMonth.getMonth();document.getElementById('monthLabel').textContent=`${y}年${m+1}月`;let names=['日','月','火','水','木','金','土'];let first=new Date(y,m,1).getDay(),last=new Date(y,m+1,0).getDate();grid.innerHTML=names.map(x=>`<div class="dayname">${x}</div>`).join('');for(let i=0;i<first;i++)grid.innerHTML+='<div class="day empty"></div>';for(let d=1;d<=last;d++){let ds=iso(new Date(y,m,d)),has=dayMinutes(ds)>0||dailyTasks(ds).some(t=>state.done[doneKey(ds,t.id)]);grid.innerHTML+=`<button class="day ${ds===selected?'selected':''} ${ds===today()?'today':''} ${has?'has':''}" onclick="selectDate('${ds}')">${d}</button>`}selectDate(selected,false)}
+function selectDate(d,rerender=true){selected=d;let p=planForDate(d),tasks=dailyTasks(d);document.getElementById('selectedDateLabel').textContent=d;document.getElementById('selectedTasks').innerHTML=tasks.map(x=>`<div class="task ${state.done[doneKey(d,x.id)]?'done':''}"><input type="checkbox" ${state.done[doneKey(d,x.id)]?'checked':''} onchange="toggleTask('${d}','${x.id}',this.checked)"><div class="taskname">${x.name}</div></div>`).join('')+`<p class="muted">学習時間：${dayMinutes(d)}分</p>`;document.getElementById('weekTheme').textContent=`第${p.idx+1}週｜${p.subject}：${p.topic}`;if(rerender)renderCalendar()}
+function saveSettings(){state.settings.upper=document.getElementById('upperDate').value;state.settings.lower=document.getElementById('lowerDate').value;state.settings.goal=Number(document.getElementById('dailyGoal').value)||180;save();alert('設定を保存しました')}
+function adjustPlan(){let n=Number(document.getElementById('delayDays').value);state.settings.offset+=Math.ceil(n/7);document.getElementById('adjustInfo').textContent=`計画の週番号を${Math.ceil(n/7)}週分後ろに調整しました。過去の記録・完了タスクは保持されています。`;save()}
+function exportData(){let blob=new Blob([JSON.stringify(state,null,2)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='denken-study-backup.json';a.click();URL.revokeObjectURL(a.href)}
+function importData(e){let f=e.target.files[0];if(!f)return;let r=new FileReader();r.onload=()=>{try{state=JSON.parse(r.result);save();alert('データを復元しました')}catch(err){alert('ファイルを読み込めませんでした')}};r.readAsText(f)}
+function resetData(){if(confirm('すべての学習記録・成績・設定を削除します。よろしいですか？')){state=structuredClone(defaultState);save()}}
+function init(){document.getElementById('recordDate').value=today();document.getElementById('upperDate').value=state.settings.upper;document.getElementById('lowerDate').value=state.settings.lower;document.getElementById('dailyGoal').value=state.settings.goal;render();if('serviceWorker'in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{})}
+init();
+</script>
+</body></html>
